@@ -467,6 +467,14 @@ async function startFrame(f){
   if (!f) return;
   const src = f.dataset.src;
   if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+  // WebGPU-Werke (z. B. PXL NET) brauchen eine Blob-URL: data:-Frames gelten im Browser nicht als sicher, dort fehlt navigator.gpu.
+  const m = /^data:text\/html(;charset=[^;,]+)?;base64,(.*)$/s.exec(src || "");
+  if (m) {
+    try {
+      const html = new TextDecoder().decode(Uint8Array.from(atob(m[2]), c => c.charCodeAt(0)));
+      if (/navigator\.gpu/.test(html)) { blobUrl = URL.createObjectURL(new Blob([html], {type: "text/html"})); f.src = blobUrl; return; }
+    } catch (e) {}
+  }
   f.src = gw(src);
 }
 
