@@ -20,6 +20,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 nav{position:sticky;top:0;z-index:5;background:#fff}
 nav .wrap{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:baseline;padding-block:18px;font-size:15px}
 nav .home{font-weight:700;margin-right:auto}
+nav .home small{font-weight:400;color:#8a8a8a;margin-left:8px;font-size:.85em}
 .mbtn{min-height:44px;min-width:44px;padding:0;display:inline-flex;align-items:center;justify-content:flex-end;color:inherit;transition:opacity .25s}
 .mbtn svg{display:block}
 .mbtn:hover,.mbtn:focus-visible{opacity:.6}
@@ -35,12 +36,19 @@ nav .home{font-weight:700;margin-right:auto}
 #menu li small{font-size:15px;font-weight:400;letter-spacing:0;opacity:.7}
 #menu :focus-visible{outline-color:#fff}
 body.locked{overflow:hidden}
+.hero{position:relative;width:100%;height:min(82vh,60vw);min-height:320px;background:#f4f4f4;overflow:hidden;cursor:pointer;display:block;border:0;padding:0}
+.hero[hidden]{display:none}
+.hero img,.hero iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.hero iframe{pointer-events:none;opacity:0;transition:opacity 1s}
+.hero iframe.on{opacity:1}
+.hcap{display:flex;gap:10px;align-items:baseline;font-size:14px;padding-top:12px;color:#000;transition:color .25s;cursor:pointer;background:none;border:0;font-family:inherit;padding-inline:0}
+.hcap:hover{color:#5c5c5c}.hcap span{color:#8a8a8a}
 h1{font:700 clamp(40px,7vw,88px)/.98 Inter,system-ui,sans-serif;letter-spacing:-.045em;margin:56px 0 14px}
 h1 .val{color:#b3b3b3;white-space:nowrap}
 .lead{margin:0;font-size:18px;max-width:58ch}
 .meta{margin:14px 0 0;font-size:15px;opacity:.5}
 /* Startseite: Künstlerliste */
-.artists{list-style:none;margin:72px 0 120px;padding:0;border-top:1px solid #000}
+.artists{list-style:none;margin:48px 0 120px;padding:0;border-top:1px solid #000}
 .artists li{border-bottom:1px solid #000}
 .artists a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0}
 .artists h2{font:700 clamp(26px,4vw,44px)/1 Inter,system-ui,sans-serif;letter-spacing:-.035em;margin:0}
@@ -88,6 +96,7 @@ dialog::backdrop{background:#fff}
 <body>
 <nav><div class="wrap" id="nav"></div></nav>
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menü"><div class="wrap top"><a href="#" id="mhome"></a><button class="mbtn" id="mclose" aria-label="Menü schließen"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 5l16 16M21 5L5 21" stroke="currentColor" stroke-width="2"/></svg></button></div><ul class="wrap" id="mlist"></ul></div>
+<section id="herobox" hidden><div class="hero" id="hero" role="button" tabindex="0"></div><div class="wrap"><button class="hcap" id="hcap"></button></div></section>
 <main class="wrap" id="page"></main>
 <dialog id="dlg"><button class="x" id="close" aria-label="Schließen">×</button><div class="lb" id="lb"></div></dialog>
 
@@ -156,6 +165,12 @@ window.FLOORS = {
   "Reading a book": 0.1193,                     // 939 XTZ
   "Marina Abramović - The Hero 25FPS": 0.0100,  // 79 XTZ
 };
+
+// Hero oben auf der Startseite: Werke, die dort im Wechsel laufen ("chain:vertrag:token-id").
+window.HERO = [
+  "eth:0xea698596b6009a622c3ed00dd5a8b5d1cae4fc36:6000101",   // John Gerrard, World Flag #101
+];
+window.HERO_SECONDS = 30;   // Sekunden pro Werk, wenn es mehrere sind
 
 window.NFTS = [
   "https://opensea.io/de-DE/item/ethereum/0x64780ce53f6e966e18a22af13a2f97369580ec11/105",
@@ -417,7 +432,8 @@ function render(){
   const g = window.GALLERY || {}, gs = groups(), cur = route();
   const title = g.title || "NFT-Sammlung";
   const pending = items.some(t => !t.bad && !t.data && !t.error);
-  $("nav").innerHTML = `<a class="home" href="#">${esc(title)}</a><button class="mbtn" id="mopen" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 8h20M3 18h20" stroke="currentColor" stroke-width="2"/></svg></button>`;
+  const navTotal = sumOf(items.filter(t => !t.bad));
+  $("nav").innerHTML = `<a class="home" href="#">${esc(title)}${navTotal ? `<small>${esc(fmtEth(navTotal))}</small>` : ""}</a><button class="mbtn" id="mopen" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 8h20M3 18h20" stroke="currentColor" stroke-width="2"/></svg></button>`;
   $("mhome").textContent = title;
   $("mlist").innerHTML = gs.map(([a, list]) => `<li><a href="#kuenstler-${slug(a)}" ${cur === slug(a) ? 'aria-current="page"' : ""}>${esc(a)}<small>${list.length}</small></a></li>`).join("");
   const hit = cur && gs.find(([a]) => slug(a) === cur);
@@ -432,9 +448,7 @@ function render(){
     document.title = title;
     const n = items.filter(t => !t.bad).length;
     const total = sumOf(items.filter(t => !t.bad));
-    $("page").innerHTML = `<h1>${esc(title)}${total ? ` <span class="val">${esc(fmtEth(total))}</span>` : ""}</h1>${g.subtitle ? `<p class="lead">${esc(g.subtitle)}</p>` : ""}
-      <p class="meta">${n} ${n === 1 ? "Werk" : "Werke"} von ${gs.length} ${gs.length === 1 ? "Künstler" : "Künstlern"}</p>
-      <ul class="artists">${gs.map(([a, list]) => `<li><a href="#kuenstler-${slug(a)}"><div><h2>${esc(a)}</h2><div class="n">${list.length} ${list.length === 1 ? "Werk" : "Werke"}${sumOf(list) ? ` (${esc(fmtEth(sumOf(list)))})` : ""}</div></div>
+    $("page").innerHTML = `<ul class="artists">${gs.map(([a, list]) => `<li><a href="#kuenstler-${slug(a)}"><div><h2>${esc(a)}</h2><div class="n">${list.length} ${list.length === 1 ? "Werk" : "Werke"}${sumOf(list) ? ` (${esc(fmtEth(sumOf(list)))})` : ""}</div></div>
         <div class="thumbs">${list.slice(0, 4).map(t => { const im = /^data:/.test(t.data?.image || "") ? t.data.image : (t.image || t.data?.image); return `<span>${im ? `<img src="${esc(gw(im))}" data-raw="${esc(im)}" data-n="0" alt="" loading="lazy">` : ""}</span>`; }).join("")}</div></a></li>`).join("")}</ul>
       ${pending ? `<div class="skel" style="margin:-80px 0 120px"></div>` : ""}`;
   }
@@ -502,7 +516,37 @@ function open(i){
 
 // ---------- Ereignisse ----------
 document.addEventListener("click", e => { const w = e.target.closest(".work[data-i]"); if (w) open(+w.dataset.i); });
-addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
+
+// ---------- Hero: wechselnde Werke oben auf der Startseite (Liste in window.HERO in nfts.js) ----------
+let heroIdx = 0, heroKey = "", heroTimer;
+function heroList(){
+  const keys = window.HERO || [];
+  return keys.map(k => items.find(t => !t.bad && `${t.chain}:${String(t.contract).toLowerCase()}:${t.id}` === k.toLowerCase())).filter(t => t && (t.data || t.image));
+}
+function heroShow(){
+  const box = $("herobox"), list = heroList();
+  if (route() || !list.length) { box.hidden = true; return; }
+  box.hidden = false;
+  const t = list[heroIdx % list.length], key = t.chain + t.contract + t.id;
+  if (key === heroKey) return;
+  heroKey = key;
+  const d = t.data || {};
+  const img = /^data:/.test(d.image || "") ? d.image : (t.image || d.image);
+  const live = /html/.test(d.animType || "") && d.anim && (!window.PREVIEW_ONLY || /^data:/.test(d.anim));
+  $("hero").innerHTML = `${img ? `<img src="${esc(gw(img))}" alt="${esc(nameOf(t))}">` : ""}${live ? `<iframe sandbox="allow-scripts" allow="autoplay" tabindex="-1" data-src="${esc(d.anim)}" title="${esc(nameOf(t))}"></iframe>` : ""}`;
+  $("hero").dataset.i = t.i;
+  $("hcap").innerHTML = `${esc(nameOf(t))} <span>${esc(artistOf(t))}</span>`;
+  const f = $("hero").querySelector("iframe");
+  if (f) { f.addEventListener("load", () => setTimeout(() => f.classList.add("on"), 600)); f.src = gw(f.dataset.src); }
+}
+function heroStart(){
+  heroShow();
+  clearInterval(heroTimer);
+  if (heroList().length > 1) heroTimer = setInterval(() => { if (!route() && !document.hidden) { heroIdx++; heroShow(); } }, (window.HERO_SECONDS || 30) * 1000);
+}
+["hero", "hcap"].forEach(id => $(id).addEventListener("click", () => { const i = $("hero").dataset.i; if (i) open(+i); }));
+$("hero").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("hero").click(); } });
+addEventListener("hashchange", () => { render(); heroStart(); scrollTo(0, 0); });
 function menu(on){
   $("menu").classList.toggle("open", on); document.body.classList.toggle("locked", on);
   $("mopen")?.setAttribute("aria-expanded", on);
@@ -535,10 +579,10 @@ async function loadAll(){
   let timer;
   const later = () => { clearTimeout(timer); timer = setTimeout(render, 150); };
   await Promise.all(Array.from({length: 5}, async () => { let t; while ((t = queue.shift())) { await loadOne(t); later(); } }));
-  clearTimeout(timer); render();
+  clearTimeout(timer); render(); heroStart();
 }
 
-render(); loadAll();
+render(); heroStart(); loadAll();
 }
 </script>
 </body>
