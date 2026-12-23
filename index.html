@@ -38,6 +38,7 @@ nav .home small{font-weight:400;color:#8a8a8a;margin-left:8px;font-size:.85em}
 body.locked{overflow:hidden}
 .hero{position:relative;width:100%;aspect-ratio:16/9;height:auto;background:#f4f4f4;overflow:hidden;cursor:pointer;display:block;border:0;padding:0}
 .hero[hidden]{display:none}
+@media(max-width:700px){.hero{aspect-ratio:9/15;max-height:78svh;width:100%}}
 .hero img,.hero iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
 .hero iframe{pointer-events:none;opacity:0;transition:opacity 1s}
 .hero iframe.on{opacity:1}
@@ -172,7 +173,8 @@ window.HERO = [
   "eth:0x000000dc68934ed27fd11e32491cdf6717acaf21:1000033",   // Manuel Larino, Gift of Time #33
   "eth:0x000000dc68934ed27fd11e32491cdf6717acaf21:1000273",   // Manuel Larino, Gift of Time #273
   "eth:0x64780ce53f6e966e18a22af13a2f97369580ec11:3000183",   // Loie Hollowell, Contractions #183
-  "eth:0x64780ce53f6e966e18a22af13a2f97369580ec11:4000375",   // Robert Whitman, New Worlds #375
+  "eth:0x5900cda6701c6969d72631fdd7187040928ee354:119",   // Jan Robert Leegte, Selection No. 119
+  "eth:0x2db452c9a7b14f927f51589a54b4d56dd4b31977:386",   // Jan Robert Leegte, Web (uom Dcten)
 ];
 
 window.NFTS = [
