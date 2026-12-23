@@ -43,7 +43,7 @@ html.dark body,html.dark nav,html.dark dialog,html.dark dialog::backdrop,html.da
 html.dark :focus-visible{outline-color:#fff}
 html.dark .hcap{color:#fff}
 html.dark .hcap:hover,html.dark .artists a:hover h2,html.dark .artists a:focus-visible h2,html.dark .lb .by a:hover,html.dark .lb .nav2 button:hover,html.dark .links a:hover,html.dark .lb .tg:hover{color:#a3a3a3}
-html.dark .artists{border-top-color:#fff}html.dark .artists li{border-bottom-color:#fff}
+
 html.dark .thumbs span,html.dark .frame,html.dark .lb .media{background:#141414}
 html.dark .skel{background:#fff}
 html.dark h1 .val{color:#666}
@@ -63,8 +63,10 @@ h1 .val{color:#b3b3b3;white-space:nowrap}
 .lead{margin:0;font-size:18px;max-width:58ch}
 .meta{margin:14px 0 0;font-size:15px;opacity:.5}
 /* Startseite: Künstlerliste */
-.artists{list-style:none;margin:48px 0 120px;padding:0;border-top:1px solid #000}
-.artists li{border-bottom:1px solid #000}
+.artists{list-style:none;margin:48px 0 120px;padding:0;position:relative}
+.artists::before,.artists li::after{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;height:1px;background:currentColor;pointer-events:none}
+.artists::before{top:0}.artists li::after{bottom:0}
+.artists li{position:relative}
 .artists a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0}
 .artists h2{font:700 clamp(26px,4vw,44px)/1 Inter,system-ui,sans-serif;letter-spacing:-.035em;margin:0}
 .artists .n{font-size:15px;opacity:.5;margin-top:6px}
