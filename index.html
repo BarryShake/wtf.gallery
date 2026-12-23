@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{const m=localStorage.getItem("theme");if(m==="dark"||(!m&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -36,6 +37,19 @@ nav .home small{font-weight:400;color:#8a8a8a;margin-left:8px;font-size:.85em}
 #menu li small{font-size:15px;font-weight:400;letter-spacing:0;opacity:.7}
 #menu :focus-visible{outline-color:#fff}
 body.locked{overflow:hidden}
+/* Dunkelmodus (Schalter in der Navigation) */
+html.dark{color-scheme:dark}
+html.dark body,html.dark nav,html.dark dialog,html.dark dialog::backdrop,html.dark .x{background:#000;color:#fff}
+html.dark :focus-visible{outline-color:#fff}
+html.dark .hcap{color:#fff}
+html.dark .hcap:hover,html.dark .artists a:hover h2,html.dark .artists a:focus-visible h2,html.dark .lb .by a:hover,html.dark .lb .nav2 button:hover,html.dark .links a:hover,html.dark .lb .tg:hover{color:#a3a3a3}
+html.dark .artists{border-top-color:#fff}html.dark .artists li{border-bottom-color:#fff}
+html.dark .thumbs span,html.dark .frame,html.dark .lb .media{background:#141414}
+html.dark .skel{background:#fff}
+html.dark h1 .val{color:#666}
+html.dark #menu{background:#fff;color:#000}html.dark #menu :focus-visible{outline-color:#000}
+.theme{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:flex-end;transition:opacity .25s}
+.theme:hover,.theme:focus-visible{opacity:.6}.theme svg{display:block}
 .hero{position:relative;width:100%;aspect-ratio:16/9;height:auto;background:#000;overflow:hidden;cursor:pointer;display:block;border:0;padding:0}
 .hero[hidden]{display:none}
 @media(max-width:700px){.hero{aspect-ratio:9/15;max-height:78svh;width:100%}}
@@ -452,7 +466,7 @@ function render(){
   const title = g.title || "NFT-Sammlung";
   const pending = items.some(t => !t.bad && !t.data && !t.error);
   const navTotal = sumOf(items.filter(t => !t.bad));
-  $("nav").innerHTML = `<a class="home" href="#">${esc(title)}${navTotal ? `<small>${esc(fmtEth(navTotal))}</small>` : ""}</a><button class="mbtn" id="mopen" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 8h20M3 18h20" stroke="currentColor" stroke-width="2"/></svg></button>`;
+  $("nav").innerHTML = `<a class="home" href="#">${esc(title)}${navTotal ? `<small>${esc(fmtEth(navTotal))}</small>` : ""}</a><button class="theme" id="theme" aria-label="Hell oder dunkel"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><button class="mbtn" id="mopen" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 8h20M3 18h20" stroke="currentColor" stroke-width="2"/></svg></button>`;
   $("mhome").textContent = title;
   $("mlist").innerHTML = gs.map(([a, list]) => `<li><a href="#kuenstler-${slug(a)}" ${cur === slug(a) ? 'aria-current="page"' : ""}>${esc(a)}<small>${list.length}</small></a></li>`).join("");
   const hit = cur && gs.find(([a]) => slug(a) === cur);
@@ -614,6 +628,7 @@ function menu(on){
   if (on) $("mclose").focus(); else $("mopen")?.focus();
 }
 document.addEventListener("click", e => {
+  if (e.target.closest("#theme")) { const on = document.documentElement.classList.toggle("dark"); try { localStorage.setItem("theme", on ? "dark" : "light"); } catch (_) {} return; }
   if (e.target.closest("#mopen")) menu(true);
   else if (e.target.closest("#mclose")) menu(false);
   else if (e.target.closest("#menu a")) menu(false);
