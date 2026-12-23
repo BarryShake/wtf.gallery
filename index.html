@@ -82,8 +82,9 @@ dialog::backdrop{background:#fff}
 .lb .media iframe.on,.hero iframe.on{opacity:1}
 .ld{position:absolute;inset:0;background:#000;overflow:hidden;pointer-events:none;z-index:1;transition:opacity .8s}
 .ld.off{opacity:0}
-.ld span{position:absolute;top:50%;left:0;transform:translate(-100%,-50%);color:#fff;font-size:13px;letter-spacing:.12em;animation:ld 2.6s linear infinite}
-@keyframes ld{from{left:0;transform:translate(-100%,-50%)}to{left:100%;transform:translate(0,-50%)}}
+.ld{container-type:size}
+.ld span{position:absolute;top:-7.5cqh;left:0;transform:translateX(-100%);color:#fff;font:700 98.5cqh/1 Inter,system-ui,sans-serif;letter-spacing:-.04em;white-space:nowrap;animation:ld 4s linear infinite}
+@keyframes ld{from{left:0;transform:translateX(-100%)}to{left:100%;transform:translateX(0)}}
 .lb .by a{transition:color .25s}.lb .by a:hover{color:#5c5c5c}
 .lb .nav2{display:flex;gap:18px;align-items:baseline;font-size:14px;margin:0 0 24px}
 .lb .nav2 button{padding:8px 0;transition:color .25s}.lb .nav2 button:hover{color:#5c5c5c}.lb .nav2 span{color:#8a8a8a}
