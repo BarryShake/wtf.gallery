@@ -78,7 +78,7 @@ dialog::backdrop{background:#fff}
 .lb .media{background:#f4f4f4;display:grid;place-items:center;height:100%;overflow:hidden}
 .lb .media img,.lb .media video{max-width:100%;max-height:100vh;object-fit:contain}
 .lb .media{position:relative}
-.lb .media iframe{width:100%;height:100%;border:0;background:#000;opacity:0;transition:opacity .8s}
+.lb .media iframe{width:100%;height:100%;border:0;background:#000;flex:none;opacity:0;transition:opacity .8s}
 .lb .media iframe.on,.hero iframe.on{opacity:1}
 .ld{position:absolute;inset:0;background:#000;overflow:hidden;pointer-events:none;z-index:1;transition:opacity .8s}
 .ld.off{opacity:0}
@@ -502,6 +502,27 @@ function revealOnLoad(f, onFail){
   const t = setTimeout(() => { if (!done && onFail) onFail(); }, 25000);
   f.addEventListener("load", () => { done = true; clearTimeout(t); setTimeout(() => { f.classList.add("on"); ld?.classList.add("off"); setTimeout(() => ld?.remove(), 900); }, 900); }, {once: true});
 }
+// Große Ansicht: Live-Werk im Originalformat (Seitenverhältnis des Standbilds), vollständig sichtbar.
+let fitCleanup = null;
+function fitToWork(f, t){
+  const d = t.data || {}, src = /^data:/.test(d.image || "") ? d.image : (t.image || d.image);
+  if (!src) return;
+  const im = new Image();
+  im.onload = () => {
+    const ar = im.naturalWidth / im.naturalHeight;
+    if (!ar || !isFinite(ar)) return;
+    const box = f.parentElement;
+    const fit = () => {
+      const W = box.clientWidth, H = box.clientHeight;
+      let w = W, h = W / ar;
+      if (h > H) { h = H; w = H * ar; }
+      f.style.width = Math.round(w) + "px"; f.style.height = Math.round(h) + "px";
+    };
+    fit();
+    fitCleanup?.(); addEventListener("resize", fit); fitCleanup = () => removeEventListener("resize", fit);
+  };
+  im.src = gw(src);
+}
 let blobUrl;
 async function startFrame(f){
   if (!f) return;
@@ -537,7 +558,7 @@ function open(i){
       <div class="links">${links(t).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div></div>`;
     bindImgFallback($("lb"));
     const lf = $("lb").querySelector("iframe[data-src]");
-    if (lf) revealOnLoad(lf);
+    if (lf) { revealOnLoad(lf); fitToWork(lf, t); }
     startFrame(lf);
     $("toartist")?.addEventListener("click", () => $("dlg").close());
     if (sib.length > 1) {
