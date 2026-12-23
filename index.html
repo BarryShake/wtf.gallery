@@ -166,11 +166,14 @@ window.FLOORS = {
   "Marina Abramović - The Hero 25FPS": 0.0100,  // 79 XTZ
 };
 
-// Hero oben auf der Startseite: Werke, die dort im Wechsel laufen ("chain:vertrag:token-id").
+// Hero oben auf der Startseite: bei jedem Aufruf zeigt die Seite zufällig eines dieser Werke ("chain:vertrag:token-id").
 window.HERO = [
   "eth:0xea698596b6009a622c3ed00dd5a8b5d1cae4fc36:6000101",   // John Gerrard, World Flag #101
+  "eth:0x000000dc68934ed27fd11e32491cdf6717acaf21:1000033",   // Manuel Larino, Gift of Time #33
+  "eth:0x000000dc68934ed27fd11e32491cdf6717acaf21:1000273",   // Manuel Larino, Gift of Time #273
+  "eth:0x64780ce53f6e966e18a22af13a2f97369580ec11:3000183",   // Loie Hollowell, Contractions #183
+  "eth:0x64780ce53f6e966e18a22af13a2f97369580ec11:4000375",   // Robert Whitman, New Worlds #375
 ];
-window.HERO_SECONDS = 30;   // Sekunden pro Werk, wenn es mehrere sind
 
 window.NFTS = [
   "https://opensea.io/de-DE/item/ethereum/0x64780ce53f6e966e18a22af13a2f97369580ec11/105",
@@ -518,7 +521,7 @@ function open(i){
 document.addEventListener("click", e => { const w = e.target.closest(".work[data-i]"); if (w) open(+w.dataset.i); });
 
 // ---------- Hero: wechselnde Werke oben auf der Startseite (Liste in window.HERO in nfts.js) ----------
-let heroIdx = 0, heroKey = "", heroTimer;
+let heroIdx = Math.floor(Math.random() * 1e6), heroKey = "";  // zufälliges Werk pro Aufruf
 function heroList(){
   const keys = window.HERO || [];
   return keys.map(k => items.find(t => !t.bad && `${t.chain}:${String(t.contract).toLowerCase()}:${t.id}` === k.toLowerCase())).filter(t => t && (t.data || t.image));
@@ -539,11 +542,7 @@ function heroShow(){
   const f = $("hero").querySelector("iframe");
   if (f) { f.addEventListener("load", () => setTimeout(() => f.classList.add("on"), 600)); f.src = gw(f.dataset.src); }
 }
-function heroStart(){
-  heroShow();
-  clearInterval(heroTimer);
-  if (heroList().length > 1) heroTimer = setInterval(() => { if (!route() && !document.hidden) { heroIdx++; heroShow(); } }, (window.HERO_SECONDS || 30) * 1000);
-}
+function heroStart(){ heroShow(); }
 ["hero", "hcap"].forEach(id => $(id).addEventListener("click", () => { const i = $("hero").dataset.i; if (i) open(+i); }));
 $("hero").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("hero").click(); } });
 addEventListener("hashchange", () => { render(); heroStart(); scrollTo(0, 0); });
