@@ -409,13 +409,14 @@ async function loadTezos(t){
           animType: animType || (md.generatorUri || /fxhash=/.test(anim) ? "text/html" : ""), artist, collection, std:"FA2", creator};
 }
 
-// Adresse für Live-Werke (iframes): Pinata liefert kein HTML aus, Tezos-Werke kommen vom objkt-Server.
+// Adresse für Live-Werke (iframes): Pinata liefert kein HTML aus. Filebase liefert es, sperrt aber Skripte auf der eigenen Seite;
+// startFrame lädt das HTML deshalb selbst und startet es als Blob mit <base>, die Werte aus ?fxhash=… bekommt das Werk über URLSearchParams.
+const FRAME_GW = "https://ipfs.filebase.io/ipfs/";
 function frameSrc(t, anim){
   const m = /^ipfs:\/\/(?:ipfs\/)?([^/?#]+)(\/[^?#]*)?(\?[^#]*)?/.exec(anim || "");
   if (!m) return anim;
   const [, cid, path = "", q = ""] = m;
-  if (t.chain === "tezos") return `https://assets.objkt.media/rewrite/file/assets-003/${cid}/artifact${path && path !== "/" ? path : "/index.html"}${q}`;
-  return `https://ipfs.io/ipfs/${cid}${path}${q}`;
+  return `${FRAME_GW}${cid}${path || "/"}${q}`;
 }
 
 function guessType(u){
@@ -562,6 +563,20 @@ async function startFrame(f){
     try {
       const html = new TextDecoder().decode(Uint8Array.from(atob(m[2]), c => c.charCodeAt(0)));
       if (/navigator\.gpu/.test(html)) { blobUrl = URL.createObjectURL(new Blob([html], {type: "text/html"})); f.src = blobUrl; return; }
+    } catch (e) {}
+  }
+  if (src && src.startsWith(FRAME_GW)) {
+    try {
+      const u = new URL(src), dir = u.href.replace(/[?#].*$/, "").replace(/[^/]*$/, "");
+      const r = await fetch(u.origin + u.pathname);
+      if (r.ok && /html/.test(r.headers.get("content-type") || "")) {
+        const q = JSON.stringify(u.search);
+        const shim = `<base href="${dir}"><script>(()=>{const U=URLSearchParams,q=${q};window.URLSearchParams=class extends U{constructor(i){super(i===undefined||i===""||i===location.search?q:i)}}})()<\/script>`;
+        let html = await r.text();
+        html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + shim) : shim + html;
+        if (f.dataset.src !== src) return;
+        blobUrl = URL.createObjectURL(new Blob([html], {type: "text/html"})); f.src = blobUrl; return;
+      }
     } catch (e) {}
   }
   f.src = gw(src);
