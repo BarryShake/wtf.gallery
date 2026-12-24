@@ -67,12 +67,12 @@ h1 .val{color:#b3b3b3;white-space:nowrap}
 .artists::before,.artists li::after{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;height:1px;background:currentColor;pointer-events:none}
 .artists::before{top:0}.artists li::after{bottom:0}
 .artists li{position:relative}
-.artists a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0}
+.artists a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 40px;align-items:center;padding:22px 0}
 .artists h2{font:700 clamp(26px,4vw,44px)/1 Inter,system-ui,sans-serif;letter-spacing:-.035em;margin:0}
 .artists .n{font-size:15px;opacity:.5;margin-top:6px}
-.thumbs{display:flex;gap:8px}
-@media(max-width:600px){.artists a{grid-template-columns:1fr}.thumbs span{width:64px}}
-.thumbs span{width:clamp(56px,9vw,110px);aspect-ratio:1;background:#f4f4f4;overflow:hidden}
+.thumbs{--t:clamp(56px,9vw,110px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;height:var(--t);overflow:hidden}
+@media(max-width:600px){.artists a{grid-template-columns:1fr}.thumbs{--t:calc((100vw - 48px - 30px) / 6);gap:6px;justify-content:flex-start}}
+.thumbs span{width:var(--t);flex:none;aspect-ratio:1;background:#f4f4f4;overflow:hidden}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .artists h2{transition:color .25s}
 .artists a:hover h2,.artists a:focus-visible h2{color:#5c5c5c}
@@ -484,7 +484,7 @@ function render(){
     const n = items.filter(t => !t.bad).length;
     const total = sumOf(items.filter(t => !t.bad));
     $("page").innerHTML = `<ul class="artists">${gs.map(([a, list]) => `<li><a href="#kuenstler-${slug(a)}"><div><h2>${esc(a)}</h2><div class="n">${list.length} ${list.length === 1 ? "Werk" : "Werke"}${sumOf(list) ? ` (${esc(fmtEth(sumOf(list)))})` : ""}</div></div>
-        <div class="thumbs">${list.slice(0, 4).map(t => { const im = /^data:/.test(t.data?.image || "") ? t.data.image : (t.image || t.data?.image); return `<span>${im ? `<img src="${esc(gw(im))}" data-raw="${esc(im)}" data-n="0" alt="" loading="lazy">` : ""}</span>`; }).join("")}</div></a></li>`).join("")}</ul>
+        <div class="thumbs">${list.map(t => { const im = /^data:/.test(t.data?.image || "") ? t.data.image : (t.image || t.data?.image); return `<span>${im ? `<img src="${esc(gw(im))}" data-raw="${esc(im)}" data-n="0" alt="" loading="lazy">` : ""}</span>`; }).join("")}</div></a></li>`).join("")}</ul>
       ${pending ? `<div class="skel" style="margin:-80px 0 120px"></div>` : ""}`;
   }
   bindImgFallback($("page"));
