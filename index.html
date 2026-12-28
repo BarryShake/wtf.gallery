@@ -151,7 +151,7 @@ dialog::backdrop{background:#fff}
 window.GALLERY = {
   title: "wtf.gallery",
   // Wert der Sammlung: wird aus FLOORS (unten) automatisch zusammengerechnet.
-  valueDate: "21.12.2026",
+  valueDate: "28.12.2026",
   subtitle: "",
 };
 
@@ -171,27 +171,27 @@ window.CONTRACT_ARTISTS = {
   "0xbb8f2711bd4bc98223990267f771e97d2d9bc167": "Leander Herzog",      // Infinite Garden (Shape)
 };
 
-// Floor-Preis pro Serie in ETH (Stand siehe valueDate). Tezos-Werke zum Kurs 1 XTZ = 0,000127 ETH umgerechnet.
+// Floor-Preis pro Serie in ETH (Stand siehe valueDate). Tezos-Werke zum Kurs 1 XTZ = 0,000116 ETH umgerechnet.
 // Daraus ergeben sich der Gesamtwert neben dem Titel und der Wert pro Künstler.
 window.FLOORS = {
   "Petro National": 0.80,
   "World Flag": 1.55,
-  "New Worlds": 0.0314,
-  "QWERTY": 0.0788,
+  "New Worlds": 0.0325,
+  "QWERTY": 0.10,
   "Contractions": 0.679,
   "Gift of Time": 0.299,
-  "PXL NET": 0.058,
-  "Super Cool World": 0.0234,
-  "Selection": 0.099,
-  "Web": 0.0339,
-  "DATALAND — BIOME LUMINA": 0.69,
+  "PXL NET": 0.0572,
+  "Super Cool World": 0.0341,
+  "Selection": 0.0988,
+  "Web": 0.1349,
+  "DATALAND — BIOME LUMINA": 0.75,
   "crystalline work (arctic)": 0.1,      // von Fred festgelegt
-  "DEGENERATE/REGENERATE": 0.013,
-  "Infinite Garden": 0.0042,
+  "DEGENERATE/REGENERATE": 0.0125,
+  "Infinite Garden": 0.0038,
   "DOM2": 0.0028,
-  "Bone Work (Gulf of Mexico) 2022": 0.2413,   // 1900 XTZ
-  "Reading a book": 0.1193,                     // 939 XTZ
-  "Marina Abramović - The Hero 25FPS": 0.0100,  // 79 XTZ
+  "Bone Work (Gulf of Mexico) 2022": 0.2203,   // 1900 XTZ
+  "Reading a book": 0.1065,                     // 919 XTZ
+  "Marina Abramović - The Hero 25FPS": 0.0110,  // 95 XTZ
 };
 
 // Hero oben auf der Startseite: bei jedem Aufruf zeigt die Seite zufällig eines dieser Werke ("chain:vertrag:token-id").
@@ -211,11 +211,11 @@ window.NFTS = [
   "https://opensea.io/de-DE/item/ethereum/0x64780ce53f6e966e18a22af13a2f97369580ec11/2000140",
   { link: "https://opensea.io/de-DE/item/ethereum/0x7a50abab1af2c15fe9780f4f045820294e1a715c/197", value: 0.1289 }, // 50000 Pixel, Mitte Collection-Floor $85.31 / Pixel-Preis $294.89 (Trait-Floor)
   { link: "https://opensea.io/de-DE/item/ethereum/0x7a50abab1af2c15fe9780f4f045820294e1a715c/681", value: 0.0914 }, // 25025 Pixel, Mitte Collection-Floor $85.31 / Pixel-Preis $184.3 (geschätzt)
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/2666", value: 0.0672 }, // Floor $33.88 + 1/4 bis Trait-Floor Woodgrain $294.89
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/1806", value: 0.1072 }, // Floor $33.88 + 1/4 bis Trait-Floor Black Eyes $530.81
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/4632", value: 0.0422 }, // Floor $33.88 + 1/4 bis Trait-Floor Blue Monster* $147.45
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/4524", value: 0.0371 }, // Floor $33.88 + 1/4 bis Trait-Floor Tree/Frown $117.31
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/1580", value: 0.0422 }, // Floor $33.88 + 1/4 bis Trait-Floor Blue Monster* $147.45
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/2666", value: 0.0756 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Woodgrain 0.20 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/1806", value: 0.1156 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Black Eyes 0.36 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/4632", value: 0.0506 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Blue Monster* 0.10 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/4524", value: 0.0454 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Tree/Frown 0.0795 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/1580", value: 0.0506 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Blue Monster* 0.10 ETH (28.12.)
   "https://opensea.io/de-DE/item/ethereum/0x5900cda6701c6969d72631fdd7187040928ee354/119",
   "https://opensea.io/de-DE/item/ethereum/0x2db452c9a7b14f927f51589a54b4d56dd4b31977/386",
   "https://opensea.io/de-DE/item/ethereum/0xb097fba49a679a61b18b7079b99a953ca2691c9d/373",
@@ -225,32 +225,32 @@ window.NFTS = [
   { link: "https://opensea.io/item/ethereum/0x7a50abab1af2c15fe9780f4f045820294e1a715c/646", value: 0.204 }, // 99999 Pixel, Mitte Collection-Floor $85.31 / Pixel-Preis $516.2 (geschätzt)
   { link: "https://opensea.io/item/ethereum/0x7a50abab1af2c15fe9780f4f045820294e1a715c/534", value: 0.0689 }, // 10000 Pixel, Mitte Collection-Floor $85.31 / Pixel-Preis $117.81 (Trait-Floor)
   { link: "https://opensea.io/item/ethereum/0x7a50abab1af2c15fe9780f4f045820294e1a715c/648", value: 0.1206 }, // 44444 Pixel, Mitte Collection-Floor $85.31 / Pixel-Preis $270.3 (geschätzt)
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/1485", value: 0.0585 }, // Floor $33.88 + 1/4 bis Trait-Floor Hot Pink $243.29
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/4668", value: 0.0572 }, // Floor $33.88 + 1/4 bis Trait-Floor Basketball-Sticker $235.92
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/3916", value: 0.0572 }, // Floor $33.88 + 1/4 bis Trait-Floor Basketball-Sticker $235.92
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/2040", value: 0.0648 }, // Floor $33.88 + 1/4 bis Trait-Floor Pointy Leaf $280.51
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/1671", value: 0.0672 }, // Floor $33.88 + 1/4 bis Trait-Floor Letter-Sticker $294.89
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/3873", value: 0.0672 }, // Floor $33.88 + 1/4 bis Trait-Floor Woodgrain $294.89
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/2668", value: 0.1172 }, // Floor $33.88 + 1/4 bis Trait-Floor Rainbow $589.79
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/3565", value: 0.0672 }, // Floor $33.88 + 1/4 bis Trait-Floor Woodgrain $294.89
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/3283", value: 0.1172 }, // Floor $33.88 + 1/4 bis Trait-Floor Rainbow $589.79
-  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/1476", value: 0.0415 }, // Floor $33.88 + 1/4 bis Trait-Floor NCA2023 $142.88
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/1485", value: 0.0668 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Hot Pink 0.165 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/4668", value: 0.0506 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Basketball-Sticker 0.10 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/3916", value: 0.0506 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Ghost/Yellow/Basketball 0.10 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/2040", value: 0.0668 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Hot Pink 0.165 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/1671", value: 0.0531 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Letter-Sticker 0.11 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/3873", value: 0.0756 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Woodgrain 0.20 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/2668", value: 0.1256 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Rainbow 0.40 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/3565", value: 0.0756 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Woodgrain 0.20 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/3283", value: 0.1256 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Rainbow 0.40 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x670d4dd2e6badfbbd372d0d37e06cd2852754a04/1476", value: 0.0503 }, // Floor 0.0341 ETH + 1/4 bis Trait-Floor Basketball-Sticker 0.099 ETH (28.12.)
   { link: "https://objkt.com/tokens/fxhash/1222114", artist: "John Gerrard" },
   { link: "https://objkt.com/tokens/fxhashgenesis/75187", artist: "Kim Asendorf" },
   { link: "https://objkt.com/tokens/the-hero-25fps-by-marina-abramovi%C4%87/1658764658972211000", chain: "tezos", contract: "KT1Do66uucsbGELYV1sbLwBttCc5Gu6NrKmo", id: "1658764658972211000" },
   "https://opensea.io/de-DE/item/ethereum/0xbe0a4e26a156b2a60cf515e86b3df9756dee1952/31946296525744824328753280828797417080692251952513183340713878305007073182632",
-  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/2268", value: 0.022 }, // Floor $19.36 + 1/4 bis Trait-Floor Obey Star $71.69
-  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/347", value: 0.1109 }, // Floor $19.36 + 1/4 bis Trait-Floor White 9 $596.18
-  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/4712", value: 0.022 }, // Floor $19.36 + 1/4 bis Trait-Floor Obey Star $71.69
-  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/6945", value: 0.0215 }, // Floor $19.36 + 1/4 bis Trait-Floor Blue Wash 2 $69.01
-  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/4227", value: 0.02 }, // Floor $19.36 + 1/4 bis Trait-Floor Black Wash 5 $59.77
-  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/281", value: 0.0806 }, // Floor $19.36 + 1/4 bis Trait-Floor Ideal Power 2 $417.33
-  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/2010", value: 0.0323 }, // Floor $19.36 + 1/4 bis Trait-Floor Icon Split $132.35
-  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/2003", value: 0.0379 }, // Floor $19.36 + 1/4 bis Trait-Floor Blue Spray 6 $165.44
-  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/6322", value: 0.0807 }, // Floor $19.36 + 1/4 bis Trait-Floor Fan the Flames 3 $417.96
-  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/3069", value: 0.0351 }, // Floor $19.36 + 1/4 bis Trait-Floor White Spray 2 $148.9
-  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/3533", value: 0.0173 }, // Floor $19.36 + 1/4 bis Trait-Floor Yellow 6 $43.67
-  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/5269", value: 0.0159 }, // Floor $19.36 + 1/4 bis Trait-Floor Rise Above 2 $35.62
+  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/2268", value: 0.0205 }, // Floor 0.0125 ETH + 1/4 bis Trait-Floor Obey Star 0.0446 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/347", value: 0.1094 }, // Floor 0.0125 ETH + 1/4 bis Trait-Floor White 9 0.40 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/4712", value: 0.0205 }, // Floor 0.0125 ETH + 1/4 bis Trait-Floor Obey Star 0.0446 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/6945", value: 0.0201 }, // Floor 0.0125 ETH + 1/4 bis Trait-Floor Blue Wash 2 0.043 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/4227", value: 0.0187 }, // Floor 0.0125 ETH + 1/4 bis Trait-Floor Black Wash 5 0.0373 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/281", value: 0.0794 }, // Floor 0.0125 ETH + 1/4 bis Trait-Floor Ideal Power 2 0.28 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/2010", value: 0.0316 }, // Floor 0.0125 ETH + 1/4 bis Trait-Floor Icon Split 0.0888 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/2003", value: 0.0371 }, // Floor 0.0125 ETH + 1/4 bis Trait-Floor Blue Spray 6 0.111 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/6322", value: 0.0794 }, // Floor 0.0125 ETH + 1/4 bis Trait-Floor Fan the Flames 3 0.28 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/3069", value: 0.0344 }, // Floor 0.0125 ETH + 1/4 bis Trait-Floor White Spray 2 0.0999 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/3533", value: 0.0163 }, // Floor 0.0125 ETH + 1/4 bis Trait-Floor Yellow 6 0.0277 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x7828c811636ccf051993c1ec3157b0b732e55b23/5269", value: 0.0151 }, // Floor 0.0125 ETH + 1/4 bis Trait-Floor Rise Above 2 0.0229 ETH (28.12.)
   { link: "https://opensea.io/de-DE/item/shape/0xbb8f2711bd4bc98223990267f771e97d2d9bc167/11598", info: "Teil von Infinite Garden, einer Einzelausstellung von Leander Herzog bei Nguyen Wahed in New York (2025)." },
   { link: "https://opensea.io/de-DE/item/shape/0xbb8f2711bd4bc98223990267f771e97d2d9bc167/13564", info: "Teil von Infinite Garden, einer Einzelausstellung von Leander Herzog bei Nguyen Wahed in New York (2025)." },
   { link: "https://opensea.io/de-DE/item/shape/0xbb8f2711bd4bc98223990267f771e97d2d9bc167/991", info: "Teil von Infinite Garden, einer Einzelausstellung von Leander Herzog bei Nguyen Wahed in New York (2025)." },
@@ -260,8 +260,8 @@ window.NFTS = [
   { link: "https://opensea.io/de-DE/item/base/0x50c04a6b066d659fe2f66f6388cf8dd394036632/909", artist: "Leander Herzog", collection: "DOM2", name: "DOM2 #909",
     // Daten von fxhash waren nicht erreichbar, daher Bild und Text von OpenSea
     image: "https://i2c.seadn.io/base/0x50c04a6b066d659fe2f66f6388cf8dd394036632/ac21adfdc15cf247c23ddb87fbf9f3/56ac21adfdc15cf247c23ddb87fbf9f3.png", info: "DOM2 explores ratios, rhythm and repetition as compositional methods. The title refers to the Document Object Model, the main material of contemporary interfaces and digital infrastructure." },
-  { link: "https://opensea.io/de-DE/item/ethereum/0x64780ce53f6e966e18a22af13a2f97369580ec11/4000375", value: 0.0352 }, // Robert Whitman, Floor $49.10 + 1/4 bis Trait-Floor Silver Moon $73.22
-  { link: "https://opensea.io/de-DE/item/ethereum/0x64780ce53f6e966e18a22af13a2f97369580ec11/4000062", value: 0.0324 }, // Robert Whitman, New Worlds #62: Floor $51.73 (ETH $1,596.73), seltene Traits (Jade, Starfield 23.7) ohne Angebote
+  { link: "https://opensea.io/de-DE/item/ethereum/0x64780ce53f6e966e18a22af13a2f97369580ec11/4000375", value: 0.0361 }, // Robert Whitman, Floor 0.0325 ETH + 1/4 bis Trait-Floor Silver Moon 0.0468 ETH (28.12.)
+  { link: "https://opensea.io/de-DE/item/ethereum/0x64780ce53f6e966e18a22af13a2f97369580ec11/4000062", value: 0.0325 }, // Robert Whitman, New Worlds #62: Floor 0.0325 ETH (28.12.), seltene Traits (Jade, Starfield 23.7) ohne Angebote
   { link: "https://opensea.io/item/ethereum/0x3cf69c6e77b1cf77f6bd41f4497ada96646f66a1/110", artist: "Todd James", collection: "Art Party", name: "Art Party #110", value: 0.0317,
     // Metadaten-Server (metadata.artlab.xyz) nicht erreichbar, daher Bild von OpenSea. Wert: Floor $13.76 + 1/4 bis Trait-Floor BG Night Blue $152.87
     image: "https://i2c.seadn.io/ethereum/0x3cf69c6e77b1cf77f6bd41f4497ada96646f66a1/6152b9c4cdfcd18c94133a36d7a57d/986152b9c4cdfcd18c94133a36d7a57d.png" },
